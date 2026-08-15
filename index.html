@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Girl</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 20%, #24204a 0%, #111225 40%, #070812 100%);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.stars,
+.stars2,
+.stars3 {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.stars {
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white, transparent),
+        radial-gradient(1px 1px at 25% 70%, white, transparent),
+        radial-gradient(2px 2px at 40% 35%, white, transparent),
+        radial-gradient(1px 1px at 60% 15%, white, transparent),
+        radial-gradient(2px 2px at 75% 55%, white, transparent),
+        radial-gradient(1px 1px at 90% 30%, white, transparent),
+        radial-gradient(2px 2px at 80% 85%, white, transparent),
+        radial-gradient(1px 1px at 15% 90%, white, transparent);
+    animation: starsMove 8s linear infinite;
+}
+
+.stars2 {
+    background-image:
+        radial-gradient(1px 1px at 20% 40%, white, transparent),
+        radial-gradient(2px 2px at 35% 80%, white, transparent),
+        radial-gradient(1px 1px at 55% 60%, white, transparent),
+        radial-gradient(2px 2px at 70% 25%, white, transparent),
+        radial-gradient(1px 1px at 85% 75%, white, transparent);
+    animation: starsMove 14s linear infinite reverse;
+    opacity: .7;
+}
+
+.stars3 {
+    background-image:
+        radial-gradient(1px 1px at 5% 50%, white, transparent),
+        radial-gradient(1px 1px at 45% 10%, white, transparent),
+        radial-gradient(2px 2px at 65% 90%, white, transparent),
+        radial-gradient(1px 1px at 95% 60%, white, transparent);
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes starsMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-30px);
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* القلوب */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 15px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+    animation: floatHeart 7s linear forwards;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) scale(.7);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .8;
+    }
+
+    80% {
+        opacity: .5;
+    }
+
+    100% {
+        transform: translateY(-110vh) translateX(40px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* المحتوى */
+
+.container {
+    position: relative;
+    z-index: 3;
+    width: 90%;
+    max-width: 600px;
+    margin: auto;
+    padding: 70px 0;
+}
+
+.card {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 25px;
+    padding: 30px;
+    margin: 25px 0;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0,0,0,.25);
+    animation: cardAppear .8s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #d8d6ff;
+    font-size: 18px;
+}
+
+/* عداد العمر */
+
+.age-counter {
+    margin: 5px 0 10px;
+    font-size: 46px;
+    font-weight: bold;
+    color: #e5c875;
+    text-shadow: 0 0 20px rgba(229,200,117,.35);
+}
+
+#age {
+    display: inline-block;
+    min-width: 60px;
+    transition: transform .15s ease, opacity .15s ease;
+}
+
+/* الأزرار */
+
+button {
+    border: 0;
+    border-radius: 30px;
+    padding: 15px 30px;
+    margin-top: 20px;
+    font-size: 17px;
+    cursor: pointer;
+    background: white;
+    color: #17172c;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+}
+
+/* الذكريات */
+
+.memory {
+    border-right: 3px solid #fff;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: right;
+    background: rgba(255,255,255,.04);
+    border-radius: 10px;
+}
+
+.memory b {
+    font-size: 18px;
+}
+
+.memory p {
+    color: #ddd;
+    line-height: 1.8;
+}
+
+/* الرسالة */
+
+#message {
+    line-height: 2;
+    font-size: 18px;
+}
+
+/* النهاية */
+
+.final {
+    padding: 50px 25px;
+}
+
+.final h2 {
+    font-size: 30px;
+}
+
+.birthday {
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+.small {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- الأغنية -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="music.m4a" type="audio/mp4">
+</audio>
+
+<div class="stars"></div>
+<div class="stars2"></div>
+<div class="stars3"></div>
+
+<div class="container">
+
+    <div class="card hero">
+
+        <div style="font-size:55px;">🎂</div>
+
+        <h1>عندي حاجة ليكي آيتي</h1>
+
+        <!-- عداد العمر -->
+
+        <div class="age-counter">
+            <span id="age">16</span>
+        </div>
+
+        <p class="subtitle">
+            مستنية ايه ؟؟
+        </p>
+
+        <button onclick="openGift()">
+            افتحي الهدية
+        </button>
+
+    </div>
+
+
+    <div id="gift" class="hidden">
+
+        <div class="card">
+
+            <div style="font-size:45px;">✨</div>
+
+            <h2>
+                كل سنة وإنتِ بخير
+            </h2>
+
+            <p>
+                يمكن مفيش صور كتير تجمعنا،
+                بس فيه حاجات أهم من الصور...
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>ذكرياتنا</h2>
+
+            <div class="memory">
+
+                <b>أول مرة اتكلمنا</b>
+
+                <p>
+                    من حوالي سنتين بقروب عشوائي جداا 🥹
+                </p>
+
+            </div>
+
+            <div class="memory">
+
+                <b>ذكرى مش هنساها</b>
+
+                <p>
+                    وقت كلامنا الحالي صعب يتنسي و معاملتك ليا 🫣💖
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>
+                رسالة مني ليكي 🙂‍↔️
+            </h2>
+
+            <p id="message">
+
+                في ناس بنقابلهم بالصدفة،
+                وبعدين الصدفة دي تتحول لحاجة مهمة في حياتنا.
+
+                <br><br>
+
+                وجودك في حياتي كان من الحاجات
+                اللي مكنتش مخطط لها،
+                بس أنا سعيد إنها حصلت.
+
+                <br><br>
+
+                أتمنى سنتك الجديدة تكون مليانة
+                بحاجات تفرحك وتخليكي تبتسمي كتير.
+
+                <br><br>
+
+                عيد ميلاد سعيد ❤️
+
+            </p>
+
+        </div>
+
+
+        <div class="card final">
+
+            <div style="font-size:50px;">
+                🌙✨
+            </div>
+
+            <h2>
+                وأخيرًا...
+            </h2>
+
+            <p>
+                يمكن الهدية دي بسيطة،
+                بس أنا عملتها مخصوص عشانك
+            </p>
+
+            <div class="birthday">
+                Happy Birthday
+            </div>
+
+            <p class="small">
+                من شخص كان محظوظ إنه قابلك(سوسو)
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* فتح الهدية وتشغيل الأغنية */
+
+function openGift() {
+
+    const music = document.getElementById("bgMusic");
+
+    music.play().catch(() => {});
+
+    const gift = document.getElementById("gift");
+
+    gift.classList.remove("hidden");
+
+    setTimeout(() => {
+
+        gift.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }, 100);
+
+}
+
+
+/* عداد 16 → 17 */
+
+const ageElement = document.getElementById("age");
+
+let age = 16;
+
+const counter = setInterval(() => {
+
+    if (age === 16) {
+
+        ageElement.style.transform = "translateY(-12px)";
+        ageElement.style.opacity = "0";
+
+        setTimeout(() => {
+
+            age = 17;
+
+            ageElement.textContent = "17";
+
+            ageElement.style.transform = "translateY(0)";
+            ageElement.style.opacity = "1";
+
+        }, 180);
+
+        clearInterval(counter);
+    }
+
+}, 1200);
+
+
+/* القلوب المتحركة */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const hearts = ["♥", "♡", "❤"];
+
+    heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 10000);
+
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
